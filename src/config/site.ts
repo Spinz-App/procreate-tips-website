@@ -7,9 +7,9 @@ export const site = {
   shortDescription: 'Daily Procreate art, inspiration, and technique you can actually use.',
   email: 'jason.procreate.tips@gmail.com',
   founder: {
-    name: 'Jason Elwood',
+    name: 'Jason',
     role: 'Founder and curator',
-    bio: 'Procreate Tips is curated by Jason Elwood, who has been featuring Procreate artists from around the world since 2020. What started as a way to share inspiring work has grown into a community of over 600,000 artists and art lovers, along with the brushes, courses, and tools they swear by.'
+    bio: 'Procreate Tips is curated by Jason, who has been featuring Procreate artists from around the world since 2020. What started as a way to share inspiring work has grown into a community of over 600,000 artists and art lovers, along with the brushes, courses, and tools they swear by.'
   },
   socials: [
     { label: 'Instagram', handle: '@procreate.tips', url: 'https://www.instagram.com/procreate.tips/' },
