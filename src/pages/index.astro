@@ -9,8 +9,9 @@ const featured = tips.slice(0, 3);
 ---
 <BaseLayout path="/">
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
+    <div class="hero-art" aria-label="Featured Procreate artwork: glowing clouds and lightning">
+      <Artwork title="Glowing clouds and lightning artwork made in Procreate" accent="#ffc46b" variant={0} />
+      <div class="hero-copy">
         <p class="eyebrow">Daily art, inspiration, and technique</p>
         <h1>Learn Procreate by seeing how artists <em>actually work.</em></h1>
         <p class="lede">{site.description}</p>
@@ -19,13 +20,6 @@ const featured = tips.slice(0, 3);
           <a class="btn btn-ghost" href={site.socials[0].url} target="_blank" rel="noreferrer">Follow on Instagram</a>
         </div>
         <p class="hero-note">Short, clear tutorials for beginner to intermediate artists. No account needed to read.</p>
-      </div>
-      <div class="art-panel" aria-label="Featured Procreate artwork example">
-        <Artwork title="Glowing clouds and lightning artwork made in Procreate" accent="#ffc46b" variant={0} />
-        <div class="art-caption">
-          <strong>The glow effect, step by step</strong>
-          <span>See the layers, brushes, and blending modes behind a bright cloud scene.</span>
-        </div>
       </div>
     </div>
   </section>
@@ -36,21 +30,33 @@ const featured = tips.slice(0, 3);
         <h2 id="offers-heading">What you will find here</h2>
         <p>Three simple ways to get better at Procreate, whether you have ten minutes or a whole afternoon.</p>
       </div>
-      <div class="offer-grid">
-        <article class="offer">
-          <p class="kicker">Tips and tutorials</p>
-          <h3>Clear steps you can follow</h3>
-          <p>Each tip explains the tool, the setting, and the reason behind it, so you can repeat the effect in your own work.</p>
+      <div class="feature-bands">
+        <article class="feature-band">
+          <div class="feature-art"><Artwork title="Procreate tutorial artwork" accent="#7ed6c5" variant={1} /></div>
+          <div class="feature-text">
+            <p class="kicker">Tips and tutorials</p>
+            <h3>Clear steps you can follow</h3>
+            <p>Each tip explains the tool, the setting, and the reason behind it, so you can repeat the effect in your own work.</p>
+            <p><a href="/tips">Browse the tips →</a></p>
+          </div>
         </article>
-        <article class="offer">
-          <p class="kicker">Artist features</p>
-          <h3>Inspiration from around the world</h3>
-          <p>Daily features show what artists are making with Procreate and the brushes and tools behind their work.</p>
+        <article class="feature-band reverse">
+          <div class="feature-art"><Artwork title="Featured artist artwork from around the world" accent="#ff8f6b" variant={2} /></div>
+          <div class="feature-text">
+            <p class="kicker">Artist features</p>
+            <h3>Inspiration from around the world</h3>
+            <p>Daily features show what artists are making with Procreate and the brushes and tools behind their work.</p>
+            <p><a href={site.socials[0].url} target="_blank" rel="noreferrer">See daily features on Instagram →</a></p>
+          </div>
         </article>
-        <article class="offer">
-          <p class="kicker">Brushes and tools</p>
-          <h3>Know what to use, and why</h3>
-          <p>Start with the few brush types that cover most drawings, then build a small library you understand well.</p>
+        <article class="feature-band">
+          <div class="feature-art"><Artwork title="Brush types for Procreate beginners" accent="#a8c686" variant={0} /></div>
+          <div class="feature-text">
+            <p class="kicker">Brushes and tools</p>
+            <h3>Know what to use, and why</h3>
+            <p>Start with the few brush types that cover most drawings, then build a small library you understand well.</p>
+            <p><a href="/tips/brush-basics-five-types">Start with brush basics →</a></p>
+          </div>
         </article>
       </div>
     </div>
