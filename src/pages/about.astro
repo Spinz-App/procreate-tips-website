@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Artwork from '../components/Artwork.astro';
 import { site } from '../config/site';
 ---
 <BaseLayout title="About" description="About Procreate Tips and its founder and curator, Jason." path="/about">
@@ -10,7 +11,16 @@ import { site } from '../config/site';
       <p class="lede">{site.description}</p>
     </div>
   </section>
-  <section class="section" style="padding-top:16px">
+  <div class="wrap">
+    <div class="art-panel" style="min-height:380px" aria-label="Gallery of Procreate artwork from featured artists">
+      <Artwork title="A gallery wall of Procreate artwork in warm coral tones" accent="#ff8f6b" variant={2} />
+      <div class="art-caption">
+        <strong>Made on iPad, shared with the world</strong>
+        <span>Every feature starts with an artist, a canvas in Procreate, and a tool worth knowing about.</span>
+      </div>
+    </div>
+  </div>
+  <section class="section" style="padding-top:36px">
     <div class="wrap split">
       <div>
         <p class="eyebrow">{site.founder.role}</p>
