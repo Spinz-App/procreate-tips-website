@@ -2,26 +2,49 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 ---
-<BaseLayout title="Privacy" description="Plain language privacy information for Procreate Tips." path="/privacy">
+<BaseLayout title="Privacy" description="How Procreate Tips handles your information, in plain language." path="/privacy">
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">Home</a> / Privacy</p>
-      <h1>Privacy</h1>
-      <p class="lede">Short version: this site is here to publish tips. It does not sell your information.</p>
+      <h1>Privacy, in plain language</h1>
+      <p class="lede">I run this site myself, and I wrote this page the way I would explain it to a friend. Short version: this site is here to share art and teach Procreate. It is not here to collect information about you.</p>
     </div>
   </section>
   <section class="section" style="padding-top:10px">
     <div class="wrap prose">
-      <h2>What this site collects</h2>
-      <p>This is a static website. It has no user accounts, no comments, and no newsletter signup in this version. If you email us, we receive your email address and the contents of your message so we can reply.</p>
+      <h2>What this site is</h2>
+      <p>Procreate Tips is a simple static website. There are no accounts to create, no passwords, no comments, and no newsletter signup on the site right now. You can read every page and every tip without giving me anything.</p>
+
+      <h2>What I collect, and what I do not</h2>
+      <p>If you just browse the site, I do not ask for or receive your name, your email, or any personal details. There is no form on this site collecting information from you.</p>
+      <p>If you email me at <a href={`mailto:${site.email}`}>{site.email}</a>, I receive your email address and whatever you wrote, because that is how email works. I use it to read your message and reply. I do not add you to a mailing list for emailing me, and I do not sell email addresses. Ever.</p>
+
       <h2>Cookies and analytics</h2>
-      <p>This version does not set advertising cookies. Basic hosting logs from our hosting provider may record standard technical details such as your IP address, browser type, and the pages you visit, which helps keep the site secure and reliable.</p>
-      <h2>Links to other sites</h2>
-      <p>We link to Instagram, Facebook, Linktree, and artist resources. Those sites have their own privacy policies, and we are not responsible for how they handle your information.</p>
+      <p>This site does not run advertising cookies, and I have not installed an analytics tool on it. The site is hosted on Firebase Hosting, a Google service. Like most hosts, Firebase keeps standard server logs that can include technical details such as your IP address, your browser type, and which pages were requested. Those logs help keep the site online and secure. I do not use them to build profiles of readers.</p>
+      <p>If I add analytics later to learn which tips help people most, I will update this page first and say what was added.</p>
+
+      <h2>Other services this site links to</h2>
+      <p>This site links out to a few services, and each of them has its own privacy policy:</p>
+      <ul>
+        <li><strong>Instagram and Facebook</strong> (run by Meta), where the daily Procreate Tips features live.</li>
+        <li><strong>Linktree</strong>, which holds a simple list of links.</li>
+        <li><strong>Gumroad</strong>, where Procreate Tips digital products are sold.</li>
+        <li><strong>Firebase Hosting</strong> (run by Google), which serves the pages of this site.</li>
+      </ul>
+      <p>When you follow a link to one of those services, you are on their site, under their rules. I cannot see what you do there, and they cannot see your activity here beyond the fact that you clicked a link.</p>
+
+      <h2>Buying digital products</h2>
+      <p>Brushes and other digital products from Procreate Tips are sold through Gumroad. When you buy something, the purchase happens on Gumroad, not on this site. Gumroad collects your payment and delivery details and handles the download. I receive order information from Gumroad so I can support the product, and Gumroad's own privacy policy covers how they handle your payment information. Card details never touch this website.</p>
+
+      <h2>Children</h2>
+      <p>This site is made for adults and older students learning digital art. It is not aimed at children under 13, and I do not knowingly collect information from children. If you believe a child has sent me personal information by email, write to me and I will delete it.</p>
+
       <h2>Your choices</h2>
-      <p>You can ask us to delete an email thread you sent us, or ask what information we hold about you, by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-      <h2>Changes</h2>
-      <p>If this policy changes, we will update this page and note the date of the change below.</p>
+      <p>If you have emailed me, you can ask me to delete our email thread, or ask what I hold that relates to you. Just write to <a href={`mailto:${site.email}`}>{site.email}</a> and I will take care of it. Because the site itself collects so little, for most readers there is nothing here to delete.</p>
+
+      <h2>Changes to this page</h2>
+      <p>If the site changes in a way that affects privacy, for example if a newsletter or analytics is added, I will update this page and change the date below before or when that change goes live.</p>
+      <p>Questions about any of this are welcome at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
       <p class="small">Last updated: December 5, 2026.</p>
     </div>
   </section>

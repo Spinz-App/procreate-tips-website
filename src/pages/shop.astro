@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Artwork from '../components/Artwork.astro';
+import { site } from '../config/site';
+const product = site.shop.product;
+---
+<BaseLayout title="Shop" description="Procreate brushes from Procreate Tips, sold through Gumroad." path="/shop">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Home</a> / Shop</p>
+      <h1>The shop</h1>
+      <p class="lede">Brushes and digital tools from Procreate Tips. Purchases and downloads are handled by Gumroad, so checkout is secure and your files are easy to find again later.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:16px">
+    <div class="wrap">
+      <article class="feature-band">
+        <div class="feature-art"><Artwork title={product.name} accent="#ffc46b" variant={2} /></div>
+        <div class="feature-text">
+          <p class="kicker">Procreate brush set · {product.price}</p>
+          <h3>{product.name}</h3>
+          <p>{product.blurb}</p>
+          <p>A bundle of Procreate brushes made for comic art and manga work. New to installing brushes? Start with our guide, then come back for the set.</p>
+          <p style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href={product.url} target="_blank" rel="noreferrer">View on Gumroad, {product.price}</a>
+            <a class="btn btn-ghost" href="/tips/install-and-organize-brushes">How to install brushes</a>
+          </p>
+          <p class="small">You will complete your purchase on Gumroad, where payment, taxes, and your download are handled. Gumroad's checkout and privacy terms apply there.</p>
+        </div>
+      </article>
+      <div class="prose" style="margin-top:36px">
+        <h2>Good to know</h2>
+        <p>After checkout, Gumroad gives you the download and keeps it in your Gumroad library. If a file will not install, check the install guide first, then email <a href={`mailto:${site.email}`}>{site.email}</a> with your order email and what happened.</p>
+        <p>More brushes and tools are planned. Follow <a href={site.socials[0].url} target="_blank" rel="noreferrer">Procreate Tips on Instagram</a> for launch news.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

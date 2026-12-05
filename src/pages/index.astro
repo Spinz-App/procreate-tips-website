@@ -85,6 +85,26 @@ const featured = tips.slice(0, 3);
     </div>
   </section>
 
+  <section class="section" aria-labelledby="shop-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The shop</p>
+        <h2 id="shop-heading">Brushes from Procreate Tips</h2>
+        <p>The first Procreate Tips brush set is available now on Gumroad. Checkout and downloads are handled securely by Gumroad.</p>
+      </div>
+      <article class="feature-band">
+        <div class="feature-art"><Artwork title="Procreate Comic Art Brush Set artwork" accent="#ffc46b" variant={2} /></div>
+        <div class="feature-text">
+          <p class="kicker">On Gumroad · {site.shop.product.price}</p>
+          <h3>{site.shop.product.name}</h3>
+          <p>{site.shop.product.blurb}</p>
+          <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href={site.shop.product.url} target="_blank" rel="noreferrer">View on Gumroad</a> <a class="btn btn-ghost" href="/shop">Visit the shop</a></p>
+          <p class="small">You will complete your purchase on Gumroad, where payment, taxes, and your download are handled.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="about-heading">
     <div class="wrap split">
       <div>

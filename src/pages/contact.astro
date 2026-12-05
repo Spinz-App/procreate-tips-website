@@ -2,29 +2,66 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 ---
-<BaseLayout title="Contact" description="Contact Procreate Tips by email or on Instagram and Facebook." path="/contact">
+<BaseLayout title="Contact" description="Contact Procreate Tips by email for tip requests, feature suggestions, and business inquiries." path="/contact">
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">Home</a> / Contact</p>
-      <h1>Contact</h1>
-      <p class="lede">Questions, feature suggestions, or a tip you want us to cover? Email is the best way to reach us.</p>
+      <h1>Say hello</h1>
+      <p class="lede">Got an artist we should feature, a technique you want explained, or a question about a brush set? Email is the best way to reach Procreate Tips.</p>
     </div>
   </section>
+
   <section class="section" style="padding-top:16px">
-    <div class="wrap split">
-      <div class="offer">
-        <p class="kicker">Email</p>
-        <h3>Write to Jason</h3>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p style="margin-top:14px"><a class="btn" href={`mailto:${site.email}`}>Send an email</a></p>
+    <div class="wrap">
+      <div class="feature-band">
+        <div class="feature-text">
+          <p class="kicker">Email</p>
+          <h3>Write to Jason</h3>
+          <p>One person reads the inbox, and that is me. Tell me what you are making, what you are stuck on, or who we should feature next.</p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <p><a class="btn" href={`mailto:${site.email}`}>Send an email</a></p>
+          <p class="small">I read everything that comes in. Replies can take a little while when the inbox is busy, and I answer as many as I can. Thanks for your patience.</p>
+        </div>
+        <div class="feature-text" style="border-left:1px solid var(--line)">
+          <p class="kicker">Good reasons to write</p>
+          <h3>What lands well</h3>
+          <p>Suggest an artist to feature, including a link to their work. Request a tip or tutorial topic. Ask about brushes, courses, or a product you bought. Flag a correction or a broken link. Business and collaboration inquiries are welcome too.</p>
+        </div>
       </div>
-      <div class="offer">
-        <p class="kicker">Social</p>
-        <h3>Follow or message</h3>
-        <p>Instagram comes first for daily features and quick questions. Facebook and Linktree are linked from there too.</p>
-        <p style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
-          {site.socials.map((s) => <a class="btn btn-ghost" href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}
-        </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Before you write</p>
+        <h2 style="font-size:clamp(32px,4.5vw,46px)">A couple of quick notes</h2>
+      </div>
+      <div class="prose">
+        <h3>Suggesting an artist, including yourself</h3>
+        <p>Send a link to the work you want us to see, on Instagram or wherever it lives, plus a sentence about what makes it special. Links help a lot more than attachments.</p>
+        <h3>Requesting a tip</h3>
+        <p>Tell us the effect or problem in plain words, for example "my line art looks shaky" or "how do I make neon signs glow". Specific requests make the best tutorials.</p>
+        <h3>Product help</h3>
+        <p>If you bought a brush set and something will not install, include your order email and what happened when you tried. That helps us sort it out faster.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Follow along instead</h2>
+        <p>Most questions get answered in public where everyone can learn from them. Instagram comes first, Facebook second, and Linktree holds everything in one place.</p>
+      </div>
+      <div class="offer-grid">
+        {site.socials.map((s) => (
+          <article class="offer">
+            <p class="kicker">{s.label}</p>
+            <h3>{s.handle}</h3>
+            <p><a class="btn btn-ghost" href={s.url} target="_blank" rel="noreferrer">Open {s.label}</a></p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
