@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Artwork from '../../components/Artwork.astro';
+import { getCollection } from 'astro:content';
+
+const tips = (await getCollection('tips')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="Tips and tutorials" description="Procreate tips and tutorials for beginner to intermediate artists, covering brushes, glow effects, animation, and color." path="/tips">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Home</a> / Tips</p>
+      <h1>Tips and tutorials</h1>
+      <p class="lede">Short, practical Procreate lessons. Start with brush basics, then try a glow effect or a simple loop animation.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:20px">
+    <div class="wrap">
+      <div class="tips-grid">
+        {tips.map((tip, i) => (
+          <a class="tip-card" href={`/tips/${tip.id}`}>
+            <span class="tip-thumb"><Artwork title={tip.data.title} accent={tip.data.accent} variant={i} /></span>
+            <span class="tip-body">
+              <span class="tip-meta">{tip.data.category} · {tip.data.level} · {tip.data.readTime}</span>
+              <h3>{tip.data.title}</h3>
+              <p>{tip.data.description}</p>
+              <span class="tip-more">Read the tip →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

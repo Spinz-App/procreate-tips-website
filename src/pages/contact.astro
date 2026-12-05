@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="Contact" description="Contact Procreate Tips by email or on Instagram and Facebook." path="/contact">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Home</a> / Contact</p>
+      <h1>Contact</h1>
+      <p class="lede">Questions, feature suggestions, or a tip you want us to cover? Email is the best way to reach us.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:16px">
+    <div class="wrap split">
+      <div class="offer">
+        <p class="kicker">Email</p>
+        <h3>Write to Jason</h3>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p style="margin-top:14px"><a class="btn" href={`mailto:${site.email}`}>Send an email</a></p>
+      </div>
+      <div class="offer">
+        <p class="kicker">Social</p>
+        <h3>Follow or message</h3>
+        <p>Instagram comes first for daily features and quick questions. Facebook and Linktree are linked from there too.</p>
+        <p style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+          {site.socials.map((s) => <a class="btn btn-ghost" href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

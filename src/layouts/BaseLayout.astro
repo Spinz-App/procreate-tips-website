@@ -1,0 +1,77 @@
+---
+import { site } from '../config/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+const { title, description = site.description, path = '/' } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Daily Procreate art and technique`;
+const canonical = new URL(path, site.url).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og-default.svg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${site.url}/og-default.svg`} />
+    <meta name="theme-color" content="#0a0a09" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Karla:wght@400;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="/" aria-label="Procreate Tips home">
+          <span class="wordmark-mark" aria-hidden="true">P</span>
+          <span class="wordmark-text">Procreate Tips<small>{site.handle}</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href={site.socials[0].url} target="_blank" rel="noreferrer">Instagram</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="wordmark" href="/">
+            <span class="wordmark-mark" aria-hidden="true">P</span>
+            <span class="wordmark-text">Procreate Tips<small>{site.handle}</small></span>
+          </a>
+          <p>{site.description}</p>
+          <p class="small">Procreate is a trademark of Savage Interactive. This is an independent community site and is not affiliated with Savage Interactive.</p>
+        </div>
+        <div class="footer-links" aria-label="Footer links">
+          <strong>Explore</strong>
+          <a href="/tips">Tips and tutorials</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+        <div class="footer-links" aria-label="Social links">
+          <strong>Follow along</strong>
+          {site.socials.map((s) => <a href={s.url} target="_blank" rel="noreferrer">{s.label}: {s.handle}</a>)}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

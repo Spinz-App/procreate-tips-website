@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Artwork from '../../components/Artwork.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const tips = await getCollection('tips');
+  return tips.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const tips = (await getCollection('tips'))
+  .filter((t) => t.id !== entry.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+const date = entry.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<BaseLayout title={entry.data.title} description={entry.data.description} path={`/tips/${entry.id}`}>
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="/">Home</a> / <a href="/tips">Tips</a></p>
+        <p class="eyebrow">{entry.data.category} · {entry.data.level} · {entry.data.readTime}</p>
+        <h1>{entry.data.title}</h1>
+        <p class="lede">{entry.data.description}</p>
+        <p class="small">Published {date} · Curated by {site.founder.name}</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="art-panel" style="min-height:340px">
+        <Artwork title={entry.data.title} accent={entry.data.accent} variant={0} />
+      </div>
+      <div class="prose" style="margin-top:36px">
+        <Content />
+        <hr style="border:0;border-top:1px solid var(--line);margin:40px 0" />
+        <p>Want more daily inspiration? Follow <a href={site.socials[0].url} target="_blank" rel="noreferrer">Procreate Tips on Instagram</a> or browse the <a href="/tips">full tips library</a>.</p>
+      </div>
+    </div>
+  </article>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Keep learning</h2></div>
+      <div class="tips-grid">
+        {tips.map((tip, i) => (
+          <a class="tip-card" href={`/tips/${tip.id}`}>
+            <span class="tip-thumb"><Artwork title={tip.data.title} accent={tip.data.accent} variant={i + 1} /></span>
+            <span class="tip-body">
+              <span class="tip-meta">{tip.data.category} · {tip.data.readTime}</span>
+              <h3>{tip.data.title}</h3>
+              <p>{tip.data.description}</p>
+              <span class="tip-more">Read the tip →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

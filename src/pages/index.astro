@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Artwork from '../components/Artwork.astro';
+import { site } from '../config/site';
+import { getCollection } from 'astro:content';
+
+const tips = (await getCollection('tips')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const featured = tips.slice(0, 3);
+---
+<BaseLayout path="/">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Daily art, inspiration, and technique</p>
+        <h1>Learn Procreate by seeing how artists <em>actually work.</em></h1>
+        <p class="lede">{site.description}</p>
+        <div class="hero-actions">
+          <a class="btn" href="/tips">Start with the tips</a>
+          <a class="btn btn-ghost" href={site.socials[0].url} target="_blank" rel="noreferrer">Follow on Instagram</a>
+        </div>
+        <p class="hero-note">Short, clear tutorials for beginner to intermediate artists. No account needed to read.</p>
+      </div>
+      <div class="art-panel" aria-label="Featured Procreate artwork example">
+        <Artwork title="Glowing clouds and lightning artwork made in Procreate" accent="#ffc46b" variant={0} />
+        <div class="art-caption">
+          <strong>The glow effect, step by step</strong>
+          <span>See the layers, brushes, and blending modes behind a bright cloud scene.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="offers-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="offers-heading">What you will find here</h2>
+        <p>Three simple ways to get better at Procreate, whether you have ten minutes or a whole afternoon.</p>
+      </div>
+      <div class="offer-grid">
+        <article class="offer">
+          <p class="kicker">Tips and tutorials</p>
+          <h3>Clear steps you can follow</h3>
+          <p>Each tip explains the tool, the setting, and the reason behind it, so you can repeat the effect in your own work.</p>
+        </article>
+        <article class="offer">
+          <p class="kicker">Artist features</p>
+          <h3>Inspiration from around the world</h3>
+          <p>Daily features show what artists are making with Procreate and the brushes and tools behind their work.</p>
+        </article>
+        <article class="offer">
+          <p class="kicker">Brushes and tools</p>
+          <h3>Know what to use, and why</h3>
+          <p>Start with the few brush types that cover most drawings, then build a small library you understand well.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="latest-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="latest-heading">Start with these tips</h2>
+        <p>Foundational topics first, including brush setup, glow effects, simple animation, and color palettes for hair.</p>
+      </div>
+      <div class="tips-grid">
+        {featured.map((tip, i) => (
+          <a class="tip-card" href={`/tips/${tip.id}`}>
+            <span class="tip-thumb"><Artwork title={tip.data.title} accent={tip.data.accent} variant={i} /></span>
+            <span class="tip-body">
+              <span class="tip-meta">{tip.data.category} · {tip.data.readTime}</span>
+              <h3>{tip.data.title}</h3>
+              <p>{tip.data.description}</p>
+              <span class="tip-more">Read the tip →</span>
+            </span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="/tips">Browse all tips</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-heading">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Curated by a person, not a feed</p>
+        <h2 id="about-heading" style="font-size:clamp(34px,5vw,52px)">Hi, I am Jason Elwood.</h2>
+      </div>
+      <div class="prose">
+        <p>{site.founder.bio}</p>
+        <p><a href="/about">More about Procreate Tips</a> or <a href={site.socials[0].url} target="_blank" rel="noreferrer">follow along on Instagram</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

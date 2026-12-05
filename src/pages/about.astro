@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="About" description="About Procreate Tips and its founder and curator, Jason Elwood." path="/about">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Home</a> / About</p>
+      <h1>About Procreate Tips</h1>
+      <p class="lede">{site.description}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:16px">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{site.founder.role}</p>
+        <h2 style="font-size:clamp(34px,5vw,52px)">{site.founder.name}</h2>
+      </div>
+      <div class="prose">
+        <p>{site.founder.bio}</p>
+        <p>The site collects the most useful lessons in one place, so you do not have to save hundreds of posts and hope you find them again. Each tip focuses on one technique, explains the steps in plain language, and points you to the brushes and tools that make it easier.</p>
+        <p>Follow the daily showcase on <a href={site.socials[0].url} target="_blank" rel="noreferrer">Instagram at {site.handle}</a>, find us on <a href={site.socials[1].url} target="_blank" rel="noreferrer">Facebook</a>, or see every link in one place on <a href={site.socials[2].url} target="_blank" rel="noreferrer">Linktree</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

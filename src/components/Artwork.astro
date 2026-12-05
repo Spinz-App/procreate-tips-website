@@ -1,0 +1,53 @@
+---
+interface Props { title: string; accent?: string; variant?: number; }
+const { title, accent = '#ffc46b', variant = 0 } = Astro.props;
+const id = Math.random().toString(36).slice(2, 8);
+---
+<svg viewBox="0 0 800 560" role="img" aria-label={title} preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id={`g${id}`} cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color={accent} stop-opacity="0.95" />
+      <stop offset="42%" stop-color={accent} stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0a0a09" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`s${id}`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b2a28" />
+      <stop offset="55%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#241a12" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill={`url(#s${id})`} />
+  <rect width="800" height="560" fill={`url(#g${id})`} />
+  {variant % 3 === 0 && (
+    <g>
+      <ellipse cx="330" cy="300" rx="230" ry="92" fill="#f6f2e9" opacity="0.16" />
+      <ellipse cx="430" cy="250" rx="190" ry="86" fill="#f6f2e9" opacity="0.22" />
+      <ellipse cx="280" cy="240" rx="150" ry="70" fill="#ffffff" opacity="0.18" />
+      <path d="M470 120 L410 270 L455 270 L390 430 L540 240 L485 240 L545 120 Z" fill={accent} />
+      <circle cx="610" cy="120" r="34" fill={accent} opacity="0.8" />
+    </g>
+  )}
+  {variant % 3 === 1 && (
+    <g fill="none" stroke-linecap="round">
+      <path d="M120 420 C260 300 300 380 430 250 C540 140 620 180 700 90" stroke={accent} stroke-width="26" opacity="0.9" />
+      <path d="M90 470 C240 360 330 430 470 300 C580 200 650 240 730 150" stroke="#7ed6c5" stroke-width="16" opacity="0.7" />
+      <path d="M160 160 C280 230 380 150 520 220" stroke="#f6f2e9" stroke-width="10" opacity="0.55" />
+      <circle cx="210" cy="150" r="44" fill={accent} opacity="0.85" stroke="none" />
+      <circle cx="610" cy="400" r="58" fill="#ff8f6b" opacity="0.65" stroke="none" />
+    </g>
+  )}
+  {variant % 3 === 2 && (
+    <g>
+      <rect x="110" y="90" width="250" height="380" rx="24" fill="#f6f2e9" opacity="0.10" />
+      <rect x="300" y="60" width="300" height="430" rx="28" fill="#f6f2e9" opacity="0.14" />
+      <rect x="500" y="110" width="190" height="330" rx="22" fill={accent} opacity="0.55" />
+      <path d="M150 390 C260 300 360 350 470 250 C560 170 620 200 680 140" fill="none" stroke="#0a0a09" stroke-width="18" stroke-linecap="round" opacity="0.55" />
+      <path d="M150 410 C270 330 370 370 480 275" fill="none" stroke={accent} stroke-width="10" stroke-linecap="round" />
+    </g>
+  )}
+  <g fill="#f6f2e9">
+    <circle cx="120" cy="90" r="3" opacity=".8"/><circle cx="690" cy="70" r="3" opacity=".7"/>
+    <circle cx="640" cy="500" r="3" opacity=".6"/><circle cx="90" cy="510" r="3" opacity=".7"/>
+    <circle cx="420" cy="80" r="2.5" opacity=".7"/><circle cx="740" cy="330" r="2.5" opacity=".6"/>
+  </g>
+</svg>

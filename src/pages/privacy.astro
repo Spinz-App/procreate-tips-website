@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="Privacy" description="Plain language privacy information for Procreate Tips." path="/privacy">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">Home</a> / Privacy</p>
+      <h1>Privacy</h1>
+      <p class="lede">Short version: this site is here to publish tips. It does not sell your information.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:10px">
+    <div class="wrap prose">
+      <h2>What this site collects</h2>
+      <p>This is a static website. It has no user accounts, no comments, and no newsletter signup in this version. If you email us, we receive your email address and the contents of your message so we can reply.</p>
+      <h2>Cookies and analytics</h2>
+      <p>This version does not set advertising cookies. Basic hosting logs from our hosting provider may record standard technical details such as your IP address, browser type, and the pages you visit, which helps keep the site secure and reliable.</p>
+      <h2>Links to other sites</h2>
+      <p>We link to Instagram, Facebook, Linktree, and artist resources. Those sites have their own privacy policies, and we are not responsible for how they handle your information.</p>
+      <h2>Your choices</h2>
+      <p>You can ask us to delete an email thread you sent us, or ask what information we hold about you, by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2>Changes</h2>
+      <p>If this policy changes, we will update this page and note the date of the change below.</p>
+      <p class="small">Last updated: December 5, 2026.</p>
+    </div>
+  </section>
+</BaseLayout>
